@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathumSite AI — วิเคราะห์ทำเลลงทุนเขตปทุมวัน</title>
+
+  <!-- Google Fonts: Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/views.css" />
+</head>
+<body>
+
+  <!-- =========================================
+       FLOATING APP SHELL
+       ========================================= -->
+  <div class="app-shell">
+
+    <!-- LEFT VERTICAL ICON SIDEBAR (Desktop) -->
+    <aside class="app-sidebar">
+      <!-- Minimal Geometric Logo Mark -->
+      <button type="button" id="btn-sidebar-logo" data-view="input" title="PathumSite AI" class="sidebar-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.6" fill="#CCF45E" stroke="#2B2344" stroke-width="1.2"/>
+        </svg>
+      </button>
+
+      <!-- 4 Main Navigation Icons -->
+      <nav class="sidebar-nav" aria-label="เมนูหลักด้านข้าง">
+        <button type="button" id="side-input" data-view="input" title="ตั้งโจทย์" class="sidebar-btn active">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </button>
+        <button type="button" id="side-processing" data-view="processing" title="กำลังวิเคราะห์" class="sidebar-btn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </button>
+        <button type="button" id="side-dashboard" data-view="dashboard" title="ผลลัพธ์" class="sidebar-btn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        </button>
+        <button type="button" id="side-compare" data-view="compare" title="เปรียบเทียบ" class="sidebar-btn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </button>
+      </nav>
+
+      <!-- Bottom Reset Button -->
+      <button type="button" id="btn-reset-demo" title="รีเซ็ตข้อมูลตัวอย่าง" class="sidebar-btn sidebar-btn-sm">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="main-column">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="topbar">
+        <!-- Brand Name -->
+        <div class="brand-wrap">
+          <div class="brand-mobile-logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.4" fill="#CCF45E" stroke="none"/></svg>
+          </div>
+          <span class="brand-title">PathumSite <span class="brand-title-light">AI</span></span>
+        </div>
+
+        <!-- Centered Segmented Pill Nav (Desktop/Tablet) -->
+        <nav class="top-nav" aria-label="เมนูหลักด้านบน">
+          <button type="button" id="top-input" data-view="input" class="nav-pill active">ตั้งโจทย์</button>
+          <button type="button" id="top-processing" data-view="processing" class="nav-pill">กำลังวิเคราะห์</button>
+          <button type="button" id="top-dashboard" data-view="dashboard" class="nav-pill">ผลลัพธ์</button>
+          <button type="button" id="top-compare" data-view="compare" class="nav-pill">เปรียบเทียบ</button>
+        </nav>
+
+        <!-- Right Controls: Light/Dark Toggle + Data Badge -->
+        <div class="topbar-controls">
+          <button type="button" id="btn-theme-toggle" aria-label="สลับโหมดสี" class="theme-toggle">
+            <span id="theme-dark-pill" class="theme-pill-option">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span class="theme-pill-label">Dark</span>
+            </span>
+            <span id="theme-light-pill" class="theme-pill-option is-active-light">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <span class="theme-pill-label">Light</span>
+            </span>
+          </button>
+
+          <div class="data-updated-pill">
+            <span class="status-dot-lime"></span>
+            อัปเดตข้อมูล: ธ.ค. 2026
+          </div>
+        </div>
+      </header>
+
+      <!-- =========================================
+           VIEW 1: INPUT / HOME ("ตั้งโจทย์")
+           ========================================= -->
+      <section id="view-input" class="view-section view-animate">
+        <div class="input-header-row">
+          <div>
+            <h1 class="page-title">วิเคราะห์ทำเลลงทุน</h1>
+            <p class="page-subtitle">ประเมินความเหมาะสมธุรกิจขนาดเล็กใน 4 แขวง เขตปทุมวัน ด้วย Multi-agent RAG และ MCDA</p>
+          </div>
+          <div class="inline-stats">
+            <div>
+              <div class="inline-stat-label">แขวงเป้าหมาย</div>
+              <div class="inline-stat-value">4 <span class="inline-stat-unit">พื้นที่</span></div>
+            </div>
+            <div class="inline-stat-divider"></div>
+            <div>
+              <div class="inline-stat-label">แหล่งข้อมูลแคช</div>
+              <div class="inline-stat-value">5 <span class="inline-stat-unit">แหล่ง</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Bento Layout -->
+        <div class="input-bento-grid">
+          <!-- Left Column -->
+          <div class="input-left-col">
+            <!-- Frosted Card: Target Scope -->
+            <div class="frosted-panel scope-card">
+              <div class="scope-card-header">
+                <h2 class="scope-card-title">ขอบเขตพื้นที่เป้าหมาย</h2>
+                <span class="scope-district-badge">เขตปทุมวัน</span>
+              </div>
+              <div class="scope-grid">
+                <div class="scope-subdistrict">
+                  <div class="scope-subdistrict-name">
+                    <span class="scope-dot scope-dot-lime"></span>วังใหม่
+                  </div>
+                  <div class="scope-subdistrict-area">ย่านบรรทัดทอง / จุฬาฯ</div>
+                </div>
+                <div class="scope-subdistrict">
+                  <div class="scope-subdistrict-name">
+                    <span class="scope-dot scope-dot-lime"></span>ปทุมวัน
+                  </div>
+                  <div class="scope-subdistrict-area">ย่านสยาม / สามย่าน</div>
+                </div>
+                <div class="scope-subdistrict">
+                  <div class="scope-subdistrict-name">
+                    <span class="scope-dot scope-dot-lime"></span>ลุมพินี
+                  </div>
+                  <div class="scope-subdistrict-area">ย่านชิดลม / วิทยุ</div>
+                </div>
+                <div class="scope-subdistrict">
+                  <div class="scope-subdistrict-name">
+                    <span class="scope-dot scope-dot-amber"></span>รองเมือง
+                  </div>
+                  <div class="scope-subdistrict-area">ย่านหัวลำโพง / จรัสเมือง</div>
+                </div>
+              </div>
+              <p class="scope-footnote">
+                แหล่งข้อมูลแคช: OSM, Google Places, Google News RSS, ประกาศ กทม. (BMA) และ data.go.th
+              </p>
+            </div>
+
+            <!-- White Card: Quick Presets -->
+            <div class="card-surface preset-card">
+              <div class="preset-card-header">
+                <h2 class="preset-card-title">ตัวอย่างโจทย์สำเร็จรูป</h2>
+                <span class="preset-card-hint">คลิกเพื่อกรอก</span>
+              </div>
+              <div class="preset-list" id="preset-list">
+                <button type="button" class="preset-item" data-preset="0">
+                  <span class="preset-check is-selected">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <div>
+                    <div class="preset-item-title">คาเฟ่ • งบ 500,000 ฿</div>
+                    <div class="preset-item-sub">กลุ่มเป้าหมาย: นักศึกษา</div>
+                  </div>
+                </button>
+                <button type="button" class="preset-item" data-preset="1">
+                  <span class="preset-check">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <div>
+                    <div class="preset-item-title">ร้านอาหารจานด่วน • งบ 1,200,000 ฿</div>
+                    <div class="preset-item-sub">กลุ่มเป้าหมาย: พนักงานออฟฟิศ</div>
+                  </div>
+                </button>
+                <button type="button" class="preset-item" data-preset="2">
+                  <span class="preset-check">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <div>
+                    <div class="preset-item-title">คลินิกความงาม • งบ 2,500,000 ฿</div>
+                    <div class="preset-item-sub">กลุ่มเป้าหมาย: นักท่องเที่ยว &amp; ออฟฟิศ</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Main Form Card -->
+          <div class="form-card-shell">
+            <div class="frosted-panel form-card-header">
+              <h2 class="form-card-title">กำหนดเงื่อนไขธุรกิจ</h2>
+              <span class="form-card-subtitle">Intake &amp; Router Input</span>
+            </div>
+            <div class="card-surface form-card-body">
+              <div class="form-fields">
+                <!-- Business Type Pills -->
+                <div>
+                  <label class="field-label">ประเภทธุรกิจ</label>
+                  <div class="pill-group" id="business-type-pills">
+                    <button type="button" data-type="คาเฟ่" class="biz-pill is-active">คาเฟ่</button>
+                    <button type="button" data-type="ร้านอาหาร" class="biz-pill card-soft">ร้านอาหาร</button>
+                    <button type="button" data-type="คลินิก" class="biz-pill card-soft">คลินิก</button>
+                    <button type="button" data-type="ร้านสะดวกซื้อ" class="biz-pill card-soft">ร้านสะดวกซื้อ</button>
+                  </div>
+                </div>
+
+                <!-- Budget Input + Slider -->
+                <div>
+                  <div class="budget-header">
+                    <label for="budget-input" class="field-label">งบประมาณลงทุนเบื้องต้น (บาท)</label>
+                    <div class="budget-input-wrap">
+                      <input id="budget-input" type="text" value="500,000" class="input-surface budget-input" />
+                      <span class="budget-currency">฿</span>
+                    </div>
+                  </div>
+                  <input id="budget-slider" type="range" min="100000" max="5000000" step="50000" value="500000" class="lavender-slider" />
+                  <div class="slider-ticks">
+                    <span>100,000 ฿</span>
+                    <span>2,500,000 ฿</span>
+                    <span>5,000,000 ฿</span>
+                  </div>
+                </div>
+
+                <!-- Target Audience Multi-select -->
+                <div>
+                  <label class="field-label">กลุ่มเป้าหมายหลัก <span class="field-label-hint">(เลือกได้มากกว่า 1)</span></label>
+                  <div class="pill-group" id="audience-chips">
+                    <button type="button" data-aud="นักศึกษา" class="aud-chip is-active">นักศึกษา</button>
+                    <button type="button" data-aud="พนักงานออฟฟิศ" class="aud-chip card-soft">พนักงานออฟฟิศ</button>
+                    <button type="button" data-aud="นักท่องเที่ยว" class="aud-chip card-soft">นักท่องเที่ยว</button>
+                    <button type="button" data-aud="ผู้อยู่อาศัย" class="aud-chip card-soft">ผู้อยู่อาศัย</button>
+                  </div>
+                </div>
+
+                <!-- Optional Notes -->
+                <div>
+                  <label for="notes-input" class="field-label field-label-sm-gap">รายละเอียดเพิ่มเติม <span class="field-label-hint">(ไม่บังคับ)</span></label>
+                  <textarea id="notes-input" rows="3" placeholder="เช่น อยากได้ใกล้ BTS ไม่เกิน 500 เมตร เน้นคนเดินผ่านช่วงเย็น" class="input-surface notes-textarea prose-thai"></textarea>
+                </div>
+
+                <!-- Inline Validation / Error State -->
+                <div id="form-error-box" class="alert-error hidden">
+                  <svg class="alert-error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <div>
+                    <div class="alert-error-title">ไม่สามารถดำเนินการต่อได้ (Intake Router)</div>
+                    <p id="form-error-text" class="alert-error-text"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CTA Row -->
+              <div class="form-cta-row">
+                <button type="button" id="btn-test-error" class="btn-text-link">
+                  ทดสอบ Error (ถามนอกเขต)
+                </button>
+                <button type="button" id="btn-start-analysis" class="btn-plum">
+                  <span>+ เริ่มวิเคราะห์ทำเล</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           VIEW 2: AGENT PROCESSING ("กำลังวิเคราะห์")
+           ========================================= -->
+      <section id="view-processing" class="view-section hidden view-animate">
+        <div class="proc-header-row">
+          <div>
+            <h1 class="page-title">กำลังประมวลผลทำเล</h1>
+            <div id="proc-query-pills" class="query-pills-row proc-query-wrap"></div>
+          </div>
+          <div class="proc-controls">
+            <div class="frosted-panel timer-pill">
+              <span class="timer-dot animate-pulse"></span>
+              <span id="proc-timer">0.0 วินาที</span>
+            </div>
+            <button type="button" id="retry-toggle-btn" class="frosted-panel toggle-pill-btn">
+              <span class="toggle-pill-label">จำลอง Retry Loop</span>
+              <span id="retry-toggle-track" class="toggle-track"><span class="toggle-thumb"></span></span>
+            </button>
+            <button type="button" id="btn-rerun-sim" class="btn-white-pill">
+              รันจำลองใหม่
+            </button>
+          </div>
+        </div>
+
+        <!-- Stepper Container -->
+        <div class="card-surface stepper-container">
+          <div class="stepper-flow">
+
+            <!-- Step 1: Intake & Router -->
+            <div id="step-intake" class="step-card card-soft">
+              <div class="step-main">
+                <div class="step-icon">1</div>
+                <div>
+                  <div class="step-title">Intake &amp; Router Node</div>
+                  <div class="step-desc">ตรวจสอบและแยกข้อมูลโจทย์ (Pydantic Schema)</div>
+                </div>
+              </div>
+              <div class="step-badge">รอ</div>
+            </div>
+
+            <div class="step-connector"><div class="step-connector-line"></div></div>
+
+            <!-- Step 2: Parallel Fan-out -->
+            <div class="parallel-box">
+              <span class="parallel-tag">รันพร้อมกัน (Parallel)</span>
+              <div class="parallel-grid">
+                <!-- Spatial Data Agent -->
+                <div id="step-spatial" class="step-card step-card-parallel card-soft">
+                  <div class="step-main step-main-compact">
+                    <div class="step-icon step-icon-sm">2A</div>
+                    <div>
+                      <div class="step-title">Spatial Data Agent</div>
+                      <div class="step-desc step-desc-relaxed">ดึงข้อมูลคู่แข่งและระยะทาง BTS/MRT จาก PostGIS (OSM, Places, BMA)</div>
+                    </div>
+                  </div>
+                  <div class="step-badge-end">
+                    <span class="step-badge">รอ</span>
+                  </div>
+                </div>
+
+                <!-- News & Risk Agent -->
+                <div id="step-news" class="step-card step-card-parallel card-soft">
+                  <div class="step-main step-main-compact">
+                    <div class="step-icon step-icon-sm">2B</div>
+                    <div>
+                      <div class="step-title">News &amp; Risk Agent</div>
+                      <div class="step-desc step-desc-relaxed">ค้นหาข่าวความเสี่ยงและประกาศ BMA ด้วย Hybrid Search (pgvector)</div>
+                    </div>
+                  </div>
+                  <div class="step-badge-end">
+                    <span class="step-badge">รอ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Retry Loop Banner (Conditional) -->
+            <div id="retry-banner" class="banner-retry hidden">
+              <svg class="banner-retry-icon animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+              <span><strong>Retry Loop:</strong> กำลังค้นหาข่าวเพิ่มเติมเนื่องจากข้อมูลแขวงรองเมืองไม่เพียงพอ (รอบที่ 1/2)</span>
+            </div>
+
+            <div class="step-connector"><div class="step-connector-line"></div></div>
+
+            <!-- Step 3: MCDA Scoring -->
+            <div id="step-mcda" class="step-card card-soft">
+              <div class="step-main">
+                <div class="step-icon">3</div>
+                <div>
+                  <div class="step-title">MCDA Scoring Node (Python)</div>
+                  <div class="step-desc">คำนวณคะแนนถ่วงน้ำหนักแบบ Deterministic (ไม่ใช้ LLM)</div>
+                </div>
+              </div>
+              <div class="step-badge">รอ</div>
+            </div>
+
+            <div class="step-connector"><div class="step-connector-line"></div></div>
+
+            <!-- Step 4: Analyst & Reviewer -->
+            <div id="step-analyst" class="step-card card-soft">
+              <div class="step-main">
+                <div class="step-icon">4</div>
+                <div>
+                  <div class="step-title">Analyst &amp; Reviewer Agent</div>
+                  <div class="step-desc">สรุปคำแนะนำพร้อม Citation และตรวจทานความถูกต้อง</div>
+                </div>
+              </div>
+              <div class="step-badge">รอ</div>
+            </div>
+
+          </div>
+
+          <div class="stepper-footer">
+            <span id="proc-status-note" class="proc-status-note">กำลังดำเนินการตาม LangGraph Workflow...</span>
+            <button type="button" id="btn-goto-dashboard" class="btn-plum btn-plum-compact">
+              ไปหน้าผลลัพธ์ →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           VIEW 3: RESULT DASHBOARD ("ผลลัพธ์")
+           ========================================= -->
+      <section id="view-dashboard" class="view-section hidden view-animate">
+        <div class="dash-topbar">
+          <div class="dash-query-group">
+            <div id="dash-query-pills" class="query-pills-row query-pills-row-tight"></div>
+            <button type="button" id="btn-edit-query" class="btn-white-pill btn-white-pill-sm dash-edit-btn">
+              แก้ไขโจทย์
+            </button>
+          </div>
+          <button type="button" id="flagged-toggle-btn" class="frosted-panel toggle-pill-btn">
+            <span class="toggle-pill-label">จำลองสถานะ Flagged</span>
+            <span id="flagged-toggle-track" class="toggle-track"><span class="toggle-thumb"></span></span>
+          </button>
+        </div>
+
+        <!-- Optional Guardrail / Low-Confidence Banner -->
+        <div id="flagged-banner" class="banner-flagged hidden">
+          <svg class="banner-flagged-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span><strong>คำเตือน (Low Confidence):</strong> ข้อมูลข่าวสารในแขวงรองเมืองมีจำนวนจำกัดหลังค้นซ้ำ 2 รอบ ควรตรวจสอบหน้างานเพิ่มเติมก่อนตัดสินใจ</span>
+        </div>
+
+        <!-- Split-Screen 2-Column Bento -->
+        <div class="dash-bento-grid">
+          <!-- Left: Interactive SVG Map Panel -->
+          <div class="map-panel">
+            <div class="frosted-panel map-panel-header">
+              <h2 class="map-panel-title">แผนที่คะแนนความเหมาะสม (เขตปทุมวัน)</h2>
+              <div class="map-layer-controls" id="map-layer-controls">
+                <button type="button" id="layer-competitors" data-layer="competitors" class="map-layer-btn is-active">คู่แข่ง</button>
+                <button type="button" id="layer-transit" data-layer="transit" class="map-layer-btn is-active">BTS/MRT</button>
+                <button type="button" id="layer-labels" data-layer="labels" class="map-layer-btn is-active">ชื่อแขวง</button>
+              </div>
+            </div>
+
+            <div class="card-surface map-canvas">
+              <svg id="pathumwan-map" viewBox="0 0 640 420" class="pathumwan-svg">
+                <!-- Subtle Major Road Lines -->
+                <g stroke="var(--map-road)" stroke-width="5" fill="none" stroke-linecap="round">
+                  <!-- ถ.เพชรบุรี (เหนือ) -->
+                  <path d="M 20,90 Q 300,72 620,95" />
+                  <!-- ถ.พระราม 1 -->
+                  <path d="M 20,165 Q 260,152 620,160" />
+                  <!-- ถ.พระราม 4 (ใต้) -->
+                  <path d="M 25,310 Q 300,290 615,325" />
+                  <!-- ถ.พญาไท -->
+                  <path d="M 265,50 L 285,365" />
+                  <!-- ถ.ราชดำริ -->
+                  <path d="M 405,50 L 420,365" />
+                  <!-- ถ.วิทยุ -->
+                  <path d="M 505,55 L 515,365" />
+                  <!-- ถ.บรรทัดทอง -->
+                  <path d="M 168,60 L 185,355" />
+                </g>
+
+                <!-- Subdistrict Polygons (Populated via JS) -->
+                <g id="map-polygons"></g>
+
+                <!-- Subtle Landmarks -->
+                <g opacity="0.65" pointer-events="none">
+                  <rect x="292" y="210" width="66" height="62" rx="12" fill="#86EFAC" stroke="#16A34A" stroke-width="1" stroke-dasharray="3 2" opacity="0.45" />
+                  <text x="325" y="244" text-anchor="middle" font-size="9" fill="#14532D" font-weight="500">จุฬาฯ</text>
+                  <rect x="435" y="228" width="68" height="66" rx="14" fill="#4ADE80" stroke="#15803D" stroke-width="1" stroke-dasharray="3 2" opacity="0.5" />
+                  <text x="469" y="264" text-anchor="middle" font-size="9" fill="#14532D" font-weight="500">สวนลุมพินี</text>
+                </g>
+
+                <!-- Road Labels -->
+                <g font-size="8.5" fill="#7C7696" opacity="0.75" pointer-events="none">
+                  <text x="330" y="152" text-anchor="middle">ถ.พระราม 1</text>
+                  <text x="330" y="302" text-anchor="middle">ถ.พระราม 4</text>
+                  <text x="278" y="118" transform="rotate(86 278 118)">ถ.พญาไท</text>
+                  <text x="415" y="118" transform="rotate(87 415 118)">ถ.ราชดำริ</text>
+                  <text x="512" y="122" transform="rotate(88 512 122)">ถ.วิทยุ</text>
+                </g>
+
+                <!-- Dynamic Layers -->
+                <g id="map-competitors-layer"></g>
+                <g id="map-transit-layer"></g>
+                <g id="map-labels-layer" pointer-events="none"></g>
+              </svg>
+
+              <!-- Hover Tooltip -->
+              <div id="map-tooltip" class="map-tooltip hidden">
+                <div id="tt-name" class="map-tooltip-name"></div>
+                <div class="map-tooltip-meta">
+                  <span id="tt-rank"></span>
+                  <span>•</span>
+                  <span id="tt-score" class="map-tooltip-score"></span>
+                </div>
+              </div>
+
+              <!-- Legend -->
+              <div class="card-surface map-legend">
+                <div class="legend-item"><span class="legend-swatch legend-swatch-high"></span>80–100 เหมาะมาก</div>
+                <div class="legend-item"><span class="legend-swatch legend-swatch-mid"></span>65–79 ปานกลาง</div>
+                <div class="legend-item"><span class="legend-swatch legend-swatch-low"></span>&lt;65 ควรระวัง</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Ranked Summary Panel -->
+          <div class="ranked-column">
+            <div id="ranked-cards-container" class="ranked-cards-list"></div>
+            <button type="button" id="btn-goto-compare" class="btn-plum btn-plum-block dash-compare-cta">
+              เปรียบเทียบแขวง
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           VIEW 5: COMPARE VIEW ("เปรียบเทียบ")
+           ========================================= -->
+      <section id="view-compare" class="view-section hidden view-animate">
+        <div class="compare-header">
+          <h1 class="page-title">เปรียบเทียบรายแขวง</h1>
+          <p class="page-subtitle">เลือก 2–4 แขวงเพื่อเปรียบเทียบคะแนน MCDA และปัจจัยเชิงพื้นที่แบบเคียงข้าง</p>
+        </div>
+
+        <div class="compare-selector-bar" id="compare-selector-bar"></div>
+
+        <div class="card-surface compare-table-card">
+          <div class="compare-table-scroll">
+            <table class="compare-table" id="compare-table"></table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="mobile-bottom-nav" aria-label="เมนูหลักด้านล่าง">
+      <button type="button" id="mob-input" data-view="input" class="mob-nav active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        ตั้งโจทย์
+      </button>
+      <button type="button" id="mob-processing" data-view="processing" class="mob-nav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        วิเคราะห์
+      </button>
+      <button type="button" id="mob-dashboard" data-view="dashboard" class="mob-nav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+        ผลลัพธ์
+      </button>
+      <button type="button" id="mob-compare" data-view="compare" class="mob-nav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        เปรียบเทียบ
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================
+       VIEW 4: SUBDISTRICT DETAIL SLIDE-OVER DRAWER
+       ========================================= -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="detail-drawer" class="drawer-panel" aria-label="รายละเอียดแขวง">
+    <div id="drawer-header" class="drawer-header">
+      <div class="drawer-header-row">
+        <div>
+          <div class="drawer-badges">
+            <span id="dw-rank-pill" class="drawer-rank-pill is-top">แนะนำอันดับ 1</span>
+            <span id="dw-status-pill" class="drawer-status-pill hidden">ข้อมูลจำกัด</span>
+          </div>
+          <h2 id="dw-name" class="drawer-title">แขวงวังใหม่</h2>
+        </div>
+        <div class="drawer-header-right">
+          <div class="drawer-score-wrap">
+            <div class="drawer-score-label">คะแนน MCDA</div>
+            <div id="dw-score" class="drawer-score-value">86 <span class="drawer-score-denom">/100</span></div>
+          </div>
+          <button type="button" id="btn-close-drawer" aria-label="ปิดหน้าต่าง" class="drawer-close-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="drawer-body" class="drawer-body">
+      <div>
+        <h3 class="drawer-section-title">
+          <span class="section-dot"></span>
+          1. รายละเอียดคะแนน MCDA
+        </h3>
+        <div id="dw-breakdown" class="breakdown-list"></div>
+      </div>
+
+      <hr />
+
+      <div>
+        <h3 class="drawer-section-title">
+          <span class="section-dot"></span>
+          2. ข้อมูลเชิงพื้นที่ (Spatial Metrics)
+        </h3>
+        <div id="dw-spatial" class="spatial-grid"></div>
+      </div>
+
+      <hr />
+
+      <div>
+        <h3 class="drawer-section-title">
+          <span class="section-dot"></span>
+          3. บทวิเคราะห์จาก AI (Analyst Report)
+        </h3>
+        <div id="dw-report" class="report-content prose-thai"></div>
+      </div>
+
+      <hr />
+
+      <div>
+        <h3 class="drawer-section-title">
+          <span class="section-dot"></span>
+          4. แหล่งข้อมูลและข่าวความเสี่ยง (Citations)
+        </h3>
+        <div id="dw-citations" class="citation-list"></div>
+      </div>
+
+      <hr />
+
+      <div class="card-soft trace-accordion">
+        <button type="button" id="btn-toggle-trace" class="trace-accordion-btn">
+          <span>Agent Trace &amp; Metadata (ข้อมูลการทำงานของระบบ)</span>
+          <svg id="trace-chevron" class="trace-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="dw-trace-content" class="trace-content hidden"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ES Module Entry Point -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

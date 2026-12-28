@@ -1,0 +1,109 @@
+/* =========================================
+   DESIGN TOKENS (LIGHT & DARK MODE)
+   PathumSite AI — Rounded Lavender Bento-box
+   ========================================= */
+
+:root {
+  /* Typography */
+  --font-sans: 'Prompt', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* Brand & Accent Palette */
+  --color-plum: #2B2344;
+  --color-lime: #CCF45E;
+  --color-slate-purple: #8582BC;
+  --color-white: #FFFFFF;
+
+  /* Score & Semantic Colors */
+  --color-score-high: #CCF45E;
+  --color-score-mid: #FDE68A;
+  --color-score-low: #FCA5A5;
+
+  --color-red-50: #FEF2F2;
+  --color-red-100: #FEE2E2;
+  --color-red-200: #FECACA;
+  --color-red-400: #F87171;
+  --color-red-500: #EF4444;
+  --color-red-600: #DC2626;
+  --color-red-700: #B91C1C;
+  --color-red-800: #991B1B;
+
+  --color-amber-50: #FFFBEB;
+  --color-amber-100: #FEF3C7;
+  --color-amber-300: #FCD34D;
+  --color-amber-400: #FBBF24;
+  --color-amber-600: #D97706;
+  --color-amber-800: #92400E;
+  --color-amber-900: #78350F;
+  --color-amber-950: #451A03;
+
+  --color-emerald-700: #047857;
+  --color-blue-700: #1D4ED8;
+
+  /* Radii */
+  --radius-shell: 32px;
+  --radius-card: 24px;
+  --radius-card-md: 22px;
+  --radius-card-sm: 20px;
+  --radius-lg: 18px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --radius-xs: 6px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  /* Light Mode Surface Tokens */
+  --outer-bg: #F1F2F7;
+  --shell-bg: linear-gradient(135deg, #B5B3DF 0%, #9895CE 48%, #827EBF 100%);
+  --shell-shadow: 0 28px 70px -15px rgba(55, 48, 107, 0.28);
+  --frosted-bg: rgba(108, 103, 170, 0.48);
+  --frosted-border: rgba(255, 255, 255, 0.22);
+  --card-bg: #FFFFFF;
+  --card-soft-bg: #F6F5FB;
+  --card-shadow: 0 12px 30px -10px rgba(43, 35, 68, 0.08);
+  --text-main: #2B2344;
+  --text-body: #4A4462;
+  --text-muted: #7C7696;
+  --border-soft: #E9E7F4;
+  --input-bg: #F8F7FC;
+  --map-bg: #F7F6FC;
+  --map-road: #FFFFFF;
+  --drawer-bg: #FFFFFF;
+  --drawer-header-bg: linear-gradient(135deg, #2B2344 0%, #524982 100%);
+  --pill-inactive-bg: rgba(255, 255, 255, 0.16);
+  --pill-inactive-hover: rgba(255, 255, 255, 0.26);
+  --pill-inactive-text: #FFFFFF;
+  --sidebar-btn-bg: rgba(255, 255, 255, 0.22);
+  --sidebar-btn-hover: rgba(255, 255, 255, 0.34);
+  --compare-thead-bg: rgba(108, 103, 170, 0.78);
+}
+
+body.dark {
+  --outer-bg: #120F1D;
+  --shell-bg: linear-gradient(135deg, #1E1930 0%, #241E3A 50%, #292242 100%);
+  --shell-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.65);
+  --frosted-bg: rgba(65, 56, 104, 0.55);
+  --frosted-border: rgba(255, 255, 255, 0.10);
+  --card-bg: #2D2645;
+  --card-soft-bg: #362E52;
+  --card-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.35);
+  --text-main: #F5F4FA;
+  --text-body: #D6D2E8;
+  --text-muted: #A49EC0;
+  --border-soft: #403761;
+  --input-bg: #241E3A;
+  --map-bg: #231D38;
+  --map-road: #383056;
+  --drawer-bg: #241E3A;
+  --pill-inactive-bg: rgba(255, 255, 255, 0.08);
+  --pill-inactive-hover: rgba(255, 255, 255, 0.16);
+  --pill-inactive-text: #E2DFF0;
+  --sidebar-btn-bg: rgba(255, 255, 255, 0.09);
+  --sidebar-btn-hover: rgba(255, 255, 255, 0.18);
+}

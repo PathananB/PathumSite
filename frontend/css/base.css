@@ -1,0 +1,409 @@
+/* =========================================
+   BASE, RESET, TYPOGRAPHY & APP SHELL
+   ========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--outer-bg);
+  color: var(--text-main);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  transition: background-color 0.35s ease, color 0.3s ease;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: inherit;
+  color: inherit;
+}
+
+button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  margin: 0;
+}
+
+svg {
+  display: block;
+}
+
+/* Utilities */
+.hidden {
+  display: none !important;
+}
+
+.text-main { color: var(--text-main); }
+.text-body { color: var(--text-body); }
+.text-muted { color: var(--text-muted); }
+.border-soft { border-color: var(--border-soft); }
+.prose-thai { line-height: 1.62; }
+
+/* Clean subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(133, 130, 188, 0.35);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(133, 130, 188, 0.6);
+}
+
+/* =========================================
+   FLOATING APP SHELL & NAVIGATION LAYOUT
+   ========================================= */
+
+.app-shell {
+  background: var(--shell-bg);
+  box-shadow: var(--shell-shadow);
+  width: 100%;
+  max-width: 1400px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 5rem;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Left Vertical Sidebar (Desktop) */
+.app-sidebar {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 78px;
+  flex-shrink: 0;
+  padding: 1.75rem 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-logo {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  transition: transform 0.2s ease;
+}
+.sidebar-logo:hover {
+  transform: scale(1.05);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Main Content Column */
+.main-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.25rem 1rem;
+}
+
+/* Top Navigation Bar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.brand-mobile-logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+}
+
+.brand-title {
+  color: var(--color-white);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.brand-title-light {
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.top-nav {
+  display: none;
+  align-items: center;
+  gap: 0.375rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.data-updated-pill {
+  display: none;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+.status-dot-lime {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-lime);
+}
+
+/* View Container */
+.view-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-title {
+  color: var(--color-white);
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.page-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 300;
+  margin-top: 0.25rem;
+}
+
+/* Mobile Bottom Navigation */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: rgba(43, 35, 68, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.mob-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  transition: color 0.2s ease;
+}
+
+.mob-nav.active {
+  color: var(--color-lime);
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-animate {
+  animation: fadeSlideUp 0.28s ease-out;
+}
+
+@keyframes flashLime {
+  0% {
+    box-shadow: 0 0 0 0 rgba(204, 244, 94, 0.9);
+    border-color: var(--color-lime);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(204, 244, 94, 0.45);
+    border-color: #9ACD32;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(204, 244, 94, 0);
+  }
+}
+
+.citation-flash {
+  animation: flashLime 1.3s ease-out;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* =========================================
+   RESPONSIVE SHELL BREAKPOINTS
+   ========================================= */
+
+@media (min-width: 640px) {
+  .main-column {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .page-title {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+
+  .page-subtitle {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+
+  .app-shell {
+    min-height: calc(100vh - 3.5rem);
+    border-radius: var(--radius-shell);
+    flex-direction: row;
+    padding-bottom: 0;
+  }
+
+  .app-sidebar {
+    display: flex;
+  }
+
+  .brand-mobile-logo {
+    display: none;
+  }
+
+  .top-nav {
+    display: flex;
+  }
+
+  .mobile-bottom-nav {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding: 1.75rem;
+  }
+
+  .main-column {
+    padding: 1.75rem 2.25rem;
+  }
+
+  .topbar {
+    margin-bottom: 1.75rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .data-updated-pill {
+    display: flex;
+  }
+}
